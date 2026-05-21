@@ -83,25 +83,6 @@ public class BancoService {
         return new AggregatedResponse(listaProveedor1, listaProveedorB);
     }
 
-    private Proveedor1Info buildProveedor1(List<RatingResponse> ratings, List<NestedRatingResponse> nestedRatings) {
-        String proveedor = ratings.isEmpty() ? "Sin proveedor" : ratings.get(0).proveedor();
-        Double valorRate = nestedRatings.isEmpty() ? null : nestedRatings.get(0).rate().rating().valorRate();
-        return new Proveedor1Info(proveedor, valorRate);
-    }
-
-    private ProveedorBInfo buildProveedorB(List<StockResponse> stocks) {
-        if (stocks.isEmpty()) {
-            return new ProveedorBInfo(null, "Ninguno", 0, "No disponible");
-        }
-        StockResponse.Api api = stocks.get(0).api();
-        return new ProveedorBInfo(
-            api.valor(),
-            api.nombreProducto(),
-            api.cantidad(),
-            api.fecha()
-        );
-    }
-
     /**
      * Llama al servicio de rating simple con fallback.
      * @return Lista de ratings, o lista vacia en caso de error
