@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: banco-aggregator
+
+server:
+  port: 8090
+
+# Configuración de Feign (timeouts, logs)
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 10000
+        loggerLevel: full
+
+# URLs de los servicios externos (ajústalas según tus mocks)
+services:
+  rating:
+    url: https://api.myjson.online/v1/records/b3d14db8-7f99-40ac-9549-a24d2a7b7ccf
+  nested-rating:
+    url: https://api.myjson.online/v1/records/99878545-b284-4af6-a5ff-be24799ef7cf
+  stock:
+    url: https://api.myjson.online/v2/records/492f888d-57ff-4880-953d-0c07d402be1c
+
+# Logging para depurar Feign y Swagger
+logging:
+  level:
+    com.banco.client: DEBUG
+    feign: DEBUG
+    org.springdoc: INFO
+
+# Configuración de Swagger (springdoc)
+springdoc:
+  api-docs:
+    path: /api-docs          # Ruta donde se genera la especificación OpenAPI
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html   # Ruta de la interfaz gráfica
+    enabled: true
+    operationsSorter: method # Ordena los endpoints por método HTTP
+    tagsSorter: alpha        # Ordena los tags alfabéticamente
+  show-actuator: false       # Si usas actuator, muestra endpoints
